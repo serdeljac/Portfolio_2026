@@ -1,156 +1,90 @@
 <template>
-    <section id="projects">
+    <section id="projects" class="projects">
       <div class="reveal">
-        <p class="section-label">// 02 — Projects</p>
+        <p class="section-label">// 01 — Projects</p>
         <h2 class="section-title">Things I've Built</h2>
+        <div class="section-divider"></div>
       </div>
-      <div class="projects-carousel reveal">
 
-        <button
-          v-if="useCarousel"
-          class="carousel-btn carousel-btn--prev"
-          :disabled="!canScrollPrev"
-          @click="scrollByCard(-1)"
-          aria-label="Previous projects"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M15 18l-6-6 6-6"/>
-          </svg>
-        </button>
+      <!-- Featured project -->
+      <article class="featured reveal">
+        <div class="featured-body">
+          <p class="project-kicker">{{ featuredProject.kicker }}</p>
+          <h3 class="featured-title">{{ featuredProject.title }}</h3>
+          <p class="project-desc">{{ featuredProject.desc }}</p>
 
-        <div
-          class="carousel-track"
-          :class="{ 'carousel-track--static': !useCarousel }"
-          ref="track"
-          @scroll="updateScrollState"
-        >
-          <div class="project-card" v-for="(project, i) in projects" :key="i">
-            <div class="project-num">0{{ i + 1 }}</div>
-            <h3 class="project-title">
-              {{ project.title }}
-              <span v-if="project.status" class="project-status">{{ project.status }}</span>
-            </h3>
-            <p class="project-desc">{{ project.desc }}</p>
-            <div class="project-tags">
-              <span class="tag" v-for="tag in project.tags" :key="tag">{{ tag }}</span>
-            </div>
-            <div class="project-links">
-              <a :href="link" class="project-link" v-for="(link, name) in visibleLinks(project.links)" :key="name" target="_blank" rel="noopener">
-                <span class="visually-hidden">{{ project.title }}</span>
-                {{ name }}
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M2 10L10 2M5 2h5v5"/>
-                </svg>
-              </a>
-            </div>
+          <ul class="project-points">
+            <li v-for="point in featuredProject.points" :key="point">{{ point }}</li>
+          </ul>
+
+          <ul class="project-tags">
+            <li class="tag" v-for="tag in featuredProject.tags" :key="tag">{{ tag }}</li>
+          </ul>
+
+          <div class="featured-links">
+            <a
+              v-for="(link, i) in featuredProject.links"
+              :key="link.url"
+              :href="link.url"
+              :class="i === 0 ? 'btn-primary' : 'btn-ghost'"
+              target="_blank"
+              rel="noopener"
+            >{{ link.label }}<span class="visually-hidden"> ({{ featuredProject.title }})</span></a>
           </div>
         </div>
 
-        <button
-          v-if="useCarousel"
-          class="carousel-btn carousel-btn--next"
-          :disabled="!canScrollNext"
-          @click="scrollByCard(1)"
-          aria-label="Next projects"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M9 18l6-6-6-6"/>
-          </svg>
-        </button>
+        <div class="featured-media">
+          <a
+            v-for="image in featuredProject.images"
+            :key="image.src"
+            :href="featuredProject.links[0]?.url"
+            target="_blank"
+            rel="noopener"
+          >
+            <img :src="image.src" :alt="image.alt" :width="image.width" :height="image.height" loading="lazy" />
+          </a>
+        </div>
+
+        <dl class="featured-stats">
+          <div v-for="stat in featuredProject.stats" :key="stat.label">
+            <dt>{{ stat.label }}</dt>
+            <dd>{{ stat.value }}</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Other projects -->
+      <div class="project-grid reveal">
+        <article class="project-card" v-for="project in otherProjects" :key="project.title">
+          <p class="project-kicker">{{ project.kicker }}</p>
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-desc">{{ project.desc }}</p>
+          <ul class="project-points">
+            <li v-for="point in project.points" :key="point">{{ point }}</li>
+          </ul>
+          <ul class="project-tags">
+            <li class="tag" v-for="tag in project.tags" :key="tag">{{ tag }}</li>
+          </ul>
+          <div v-if="project.links.length" class="project-links">
+            <a v-for="link in project.links" :key="link.url" :href="link.url" class="project-link" target="_blank" rel="noopener">
+              {{ link.label }}<span class="visually-hidden"> ({{ project.title }})</span>
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M2 10L10 2M5 2h5v5"/>
+              </svg>
+            </a>
+          </div>
+        </article>
       </div>
 
-      <div v-if="useCarousel" class="carousel-scrollbar" aria-hidden="true">
-        <div class="carousel-scrollbar__thumb" :style="thumbStyle"></div>
-      </div>
+      <p class="project-earlier reveal">
+        {{ earlierProject.text }}
+        <a :href="earlierProject.url" target="_blank" rel="noopener">Source code<span class="visually-hidden"> (CrossEdge)</span></a>
+      </p>
     </section>
 </template>
 
 <script lang="ts" setup>
-    import { ref, computed, onMounted, onUnmounted } from 'vue';
-
-    const track = ref<HTMLElement | null>(null);
-    const canScrollPrev = ref(false);
-    const canScrollNext = ref(true);
-
-    // Scrollbar indicator state.
-    const thumbRatio = ref(1);      // visible portion of the track (0–1) -> thumb width
-    const scrollProgress = ref(0);  // how far through the scroll we are (0–1) -> thumb position
-
-    const thumbStyle = computed(() => ({
-      width: `${thumbRatio.value * 100}%`,
-      left: `${scrollProgress.value * (1 - thumbRatio.value) * 100}%`,
-    }));
-
-    // Scroll one card-width (incl. gap) in the given direction.
-    function scrollByCard(direction: number) {
-      const el = track.value;
-      if (!el) return;
-      const card = el.querySelector<HTMLElement>('.project-card');
-      const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-      const step = card ? card.offsetWidth + gap : el.clientWidth;
-      el.scrollBy({ left: step * direction, behavior: 'smooth' });
-    }
-
-    // Keep the prev/next buttons and the scrollbar in sync with scroll position.
-    function updateScrollState() {
-      const el = track.value;
-      if (!el) return;
-      const maxScroll = el.scrollWidth - el.clientWidth;
-      canScrollPrev.value = el.scrollLeft > 1;
-      canScrollNext.value = el.scrollLeft < maxScroll - 1;
-      thumbRatio.value = el.scrollWidth > 0 ? el.clientWidth / el.scrollWidth : 1;
-      scrollProgress.value = maxScroll > 0 ? el.scrollLeft / maxScroll : 0;
-    }
-
-    onMounted(() => {
-      updateScrollState();
-      // Track dimensions change with the viewport (mobile <-> desktop, card sizes).
-      window.addEventListener('resize', updateScrollState);
-    });
-
-    onUnmounted(() => {
-      window.removeEventListener('resize', updateScrollState);
-    });
-
-    type Project = {
-      title: string;
-      desc: string;
-      tags: string[];
-      links: Record<string, string>;
-      status?: string;
-    };
-
-    // Links with an empty URL are not rendered (e.g. a project that isn't published yet).
-    function visibleLinks(links: Record<string, string>) {
-      return Object.fromEntries(Object.entries(links).filter(([, url]) => url));
-    }
-
-    const projects: Project[] = [
-        {
-          title: 'FFXIV Radar',
-          desc: 'A guide into the world of Eorzea where the client gamer can find and track when and where nodes appear with the utmost convenience.',
-          tags: ['Vue.js', 'API', 'CSS Grid'],
-          links: {
-            live: 'https://ffxivradar.space/',
-            github: 'https://github.com/serdeljac/FFXIVRadarv2',
-          },
-        },
-        {
-          title: 'Taskco',
-          status: 'In Progress...',
-          desc: 'A SaaS task management application used for personal and group projects with other users, including routine tasks to maintain daily regimens.',
-          tags: ['react.js', 'SaaS', 'Node'],
-          links: {
-            live: '', // add the public app URL (not the vercel.com dashboard) to show the link
-            github: 'https://github.com/serdeljac/Taskco',
-          },
-        },
-      ];
-
-    // With up to 3 projects the cards sit in a static, centered row;
-    // the carousel (arrows, scroll, scrollbar) only kicks in beyond that.
-    const MAX_STATIC_PROJECTS = 3;
-    const useCarousel = projects.length > MAX_STATIC_PROJECTS;
+    import { featuredProject, otherProjects, earlierProject } from '../lib/library.ts'
 </script>
 
 <script lang="ts">
@@ -160,239 +94,254 @@
 </script>
 
 <style scoped lang="scss">
+  .projects {
+    background: $bg2;
 
-#projects {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-  @keyframes textMove {
-    0% {transform: translate(0px, 40px)}
-    50% {transform: translate(6px, 40px)}
-    0% {transform: translate(0px, 40px)}
+    > * {
+      max-width: 1312px;
+      margin-inline: auto;
+    }
   }
 
-  .projects-carousel {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    width: 100%;
-    max-width: 1100px;
+  .section-divider {
+    margin-bottom: 3rem;
   }
 
-  .carousel-track {
-    flex: 1;
-    min-width: 0; // allow the scroll container to shrink below its content width
-    display: flex;
-    align-items: flex-start; // cards keep their natural height
-    gap: 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 0.25rem;
-    padding: 0.5rem 0.25rem;
-    // Hide scrollbar — navigation is via the buttons / swipe.
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+  // ── Featured project: text left, screenshots right, numbers underneath ──
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 2.5rem;
+    background: $bg;
+    border: 1px solid rgba($accent, 0.25);
+    border-radius: 8px;
 
-    &::-webkit-scrollbar {
-      display: none;
+    @media (max-width: 1000px) {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     @include mobile {
-      gap: 1rem;
+      padding: 1.5rem;
+      gap: 2rem;
     }
+  }
 
-    // Static layout (3 projects or fewer): centered, wrapping row, no scrolling.
-    &--static {
-      flex-wrap: wrap;
-      justify-content: center;
-      overflow: visible;
-      scroll-snap-type: none;
+  .featured-title {
+    font-family: $font-display;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
 
-      .project-card {
-        @include mobile {
-          flex-basis: 100%;
-        }
+  .featured-media {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    a {
+      display: block;
+      border: 1px solid $border;
+      border-radius: 6px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+
+      &:hover {
+        border-color: rgba($accent, 0.5);
       }
     }
-  }
 
-  .carousel-scrollbar {
-    position: relative;
-    width: 100%;
-    max-width: 1100px;
-    height: 3px;
-    margin-top: 2rem;
-    border-radius: 2rem;
-    background: $border;
-    overflow: hidden;
-
-    &__thumb {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      min-width: 24px; // stay visible even when there are many cards
-      border-radius: inherit;
-      background: linear-gradient(90deg, $accent, $accent2);
-      transition: left 0.15s ease, width 0.15s ease;
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
   }
 
-  .carousel-btn {
-    @include flex-center;
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: $surface;
-    border: 1px solid $border;
+  .featured-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .btn-primary {
+    @include button-base;
+    background: $accent;
+    color: #060a09;
+    border: 1px solid $accent;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba($accent, 0.2);
+    }
+  }
+
+  .btn-ghost {
+    @include button-base;
     color: $text;
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s, opacity 0.2s, background 0.2s;
+    border: 1px solid rgba(#fff, 0.2);
+    transition: border-color 0.2s, color 0.2s;
 
-    svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    &:hover:not(:disabled) {
-      border-color: rgba($accent, 0.4);
+    &:hover {
+      border-color: $accent;
       color: $accent;
-      background: rgba($accent, 0.06);
     }
+  }
 
-    &:disabled {
-      opacity: 0.3;
-      cursor: default;
-    }
-
-    &--next:disabled::after {
-      display: none;
-    }
+  .featured-stats {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(#fff, 0.08);
 
     @include mobile {
-      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    // &--next::after, &--prev::after {
-    //   display: block;
-    //   position: absolute;
-    //   width: 100px;
-    //   font-size: 0.8rem;
-    //   transform: translate(0px, 40px);
-    //   color: $accent;
-    //   animation: textMove 1s linear infinite;
-    // }
+    // The label comes first in the markup (dt, dd); the number is shown on top.
+    > div {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      gap: 0.35rem;
+    }
 
-    // &--prev::after {
-    //   content: 'More';
-    // }
+    dd {
+      font-family: $font-display;
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: $accent;
+    }
 
-    // &--next::after {
-    //   content: 'More ➤';
-    // }
+    dt {
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: $subtle;
+    }
+  }
+
+  // ── Other projects ──
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .project-card {
-    flex: 0 0 340px;
-    scroll-snap-align: start;
-    background: $bg2;
+    display: flex;
+    flex-direction: column;
+    background: $bg;
     border: 1px solid $border;
     border-radius: 8px;
     padding: 2rem;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s, transform 0.3s;
-
-    @include mobile {
-      flex-basis: 85%;
-    }
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, $accent, $accent2);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s ease;
-    }
+    transition: border-color 0.3s;
 
     &:hover {
       border-color: rgba($accent, 0.2);
-      transform: translateY(-4px);
-
-      &::before {
-        transform: scaleX(1);
-      }
     }
-  }
 
-  .project-num {
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    color: $accent;
-    margin-bottom: 1.2rem;
-    opacity: 0.6;
+    @include mobile {
+      padding: 1.5rem;
+    }
   }
 
   .project-title {
     font-family: $font-display;
     font-size: 1.3rem;
     font-weight: 700;
-    margin-bottom: 0.75rem;
     letter-spacing: -0.01em;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    margin-bottom: 0.75rem;
   }
 
-  .project-status {
-    font-family: $font-display;
-    font-size: 0.75rem;
-    font-weight: 400;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    color: #000;
-    background: $accent;
-    border-radius: 6px;
-    padding: 1.5px 0.85rem;
-    white-space: nowrap;
+  .project-earlier {
+    margin-top: 1.5rem;
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: $subtle;
+
+    a {
+      color: $accent2;
+
+      &:hover {
+        color: $accent;
+      }
+    }
+  }
+
+  // ── Shared pieces ──
+  .project-kicker {
+    @include uppercase-label(0.7rem, 0.12em);
+    color: $accent;
+    margin-bottom: 0.8rem;
   }
 
   .project-desc {
-    font-size: 0.82rem;
+    font-size: 0.88rem;
     line-height: 1.75;
-    color: $muted;
-    font-weight: 300;
+    color: $subtle;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
     margin-bottom: 1.5rem;
+
+    li {
+      position: relative;
+      padding-left: 1.1rem;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: $subtle;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.65em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: $accent;
+      }
+    }
   }
 
   .project-tags {
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
+    margin-top: auto;
     margin-bottom: 1.5rem;
   }
 
   .tag {
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
     padding: 0.25rem 0.65rem;
-    border: 1px solid $border;
+    border: 1px solid rgba(#fff, 0.14);
     border-radius: 2rem;
-    color: $muted;
+    color: $subtle;
   }
 
   .project-links {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
   }
 
   .project-link {

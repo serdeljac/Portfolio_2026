@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stjepan Erdeljac - Full Stack Developer - Resume</title>
+<meta name="author" content="Stjepan Erdeljac">
+<!--
+  One column, standard section names, normal letter spacing and real text, so
+  applicant tracking systems read it in order. Print it with `npm run resume`.
+  {{PHONE}} is filled in by build-resume.mjs and left out of the public copy.
+-->
+<style>
+  @page { size: Letter; margin: 0.45in 0.6in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 9.7pt/1.31 Arial, Helvetica, sans-serif; color: #1c1c1c; hyphens: none; }
+  a { color: inherit; text-decoration: none; }
+  header { border-bottom: 2px solid #0e7a5f; padding-bottom: 7pt; }
+  h1 { font-size: 21pt; line-height: 1.1; color: #0b5c48; }
+  .headline { font-size: 11pt; font-weight: bold; margin: 2pt 0 4pt; }
+  .contact { font-size: 9.5pt; }
+  h2 { font-size: 11.5pt; color: #0b5c48; border-bottom: 1px solid #c9d8d3; margin: 8pt 0 3pt; padding-bottom: 1.5pt; }
+  h3 { font-size: 10.5pt; display: inline; }
+  .meta { font-size: 9.5pt; color: #444; margin-bottom: 2pt; }
+  .entry + .entry { margin-top: 6pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .date { font-size: 9.5pt; white-space: nowrap; }
+  ul { padding-left: 13pt; }
+  li { margin-top: 1.5pt; }
+  li::marker { color: #0e7a5f; }
+  .skills p { margin-top: 1.5pt; }
+  .also { font-size: 8.5pt; color: #444; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Stjepan Erdeljac</h1>
+  <p class="headline">Full Stack Developer | Vue, TypeScript, React, Node.js</p>
+  <p class="contact">Port Coquitlam, BC (Metro Vancouver){{PHONE}} | <a href="mailto:hi@stjepanerdeljac.com">hi@stjepanerdeljac.com</a></p>
+  <p class="contact"><a href="https://stjepanerdeljac.com">stjepanerdeljac.com</a> | <a href="https://github.com/serdeljac">github.com/serdeljac</a> | <a href="https://www.linkedin.com/in/serdeljac/">linkedin.com/in/serdeljac</a></p>
+</header>
+
+<h2>Summary</h2>
+<p>Full stack developer who designed, built and shipped FFXIV Radar, a live Vue 3 and TypeScript web app, from first commit to custom domain. Earlier, built WordPress client sites from designs as a contract developer for web agencies. Now going deeper on React, Express and PostgreSQL. Looking for a junior or early-career role (on-site, hybrid, remote).</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Front end:</b> Vue 3 (Composition API), TypeScript, JavaScript, React, HTML5, CSS3, Sass, Vue Router, Leaflet</p>
+  <p><b>Back end and data:</b> Node.js, Express, PostgreSQL, SQL, REST APIs, serverless functions, Zod, WordPress, PHP</p>
+  <p><b>Testing and tools:</b> Vitest, Supertest, React Testing Library, Git, GitHub, Vite, Vercel, Docker, Claude Code, Figma</p>
+  <p class="also"><b>Also familiar with:</b> Next.js, Redux, React Router, Axios, Cheerio, MySQL, WooCommerce, Stripe, PayPal, Mailchimp, AWS (S3), Railway, Cloudflare, Google Analytics, Photoshop, Microsoft Office</p>
+</div>
+
+<h2>Projects</h2>
+
+<div class="entry">
+  <div class="row"><h3>FFXIV Radar, Creator and Developer (independent project)</h3><span class="date">March 2026 – August 2026 (live)</span></div>
+  <p class="meta">Live: <a href="https://ffxivradar.space">ffxivradar.space</a> | Code: <a href="https://github.com/serdeljac/FFXIVRadarv2">github.com/serdeljac/FFXIVRadarv2</a> | Vue 3, TypeScript, Vite, Leaflet, Node.js, Vitest</p>
+  <ul>
+    <li>Designed, built and deployed a 12-route web app that shows Final Fantasy XIV players where and when resources, hunts, events and landmarks are available, from a dataset of about 7,000 game records.</li>
+    <li>Modelled the game's clock (one day lasts 70 real minutes) to drive live countdowns for 135 timers, replacing a lookup that players did by hand.</li>
+    <li>Built an interactive Leaflet map for each zone with switchable layers, plus searchable, responsive tables.</li>
+    <li>Wrote a Node.js serverless function on Vercel that reads character data from an external site with Cheerio, and cached the result so an upstream outage does not break the page. Every push deploys to a custom domain.</li>
+    <li>Wrote the core app from March to June (130 commits, three noting clean-up by Claude). From July, used Claude Code for the event, hunt and weather tables, weather-aware timing, tests (66 passing) and an accessibility audit that closed 33 of 36 findings.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><h3>Taskco, Developer (learning project, built with Claude Code)</h3><span class="date">September 2026 – Present</span></div>
+  <p class="meta">Code: <a href="https://github.com/serdeljac/Taskco">github.com/serdeljac/Taskco</a> | React, TypeScript, Express 5, PostgreSQL, Vitest, Docker (in progress, not deployed)</p>
+  <ul>
+    <li>Made the engineering decisions for a multi-user task manager (data model, roles and permissions, deletion rules, session handling) and recorded the reasoning in a public design log. Claude Code supplied the code. I typed, tested and committed it, except for most of the HTTP layer, the login code and parts of the front end, which it wrote directly.</li>
+    <li>Result: a 23-migration PostgreSQL schema that enforces the rules in the database, a REST API with 40+ endpoints and role-based access, a React interface with keyboard-accessible drag to reorder, and 600+ automated tests.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><p><b>CrossEdge:</b> map and item guide in Vue 3 and Pinia, <a href="https://github.com/serdeljac/CrossEdge">github.com/serdeljac/CrossEdge</a></p><span class="date">2022 – 2023</span></div>
+</div>
+
+<h2>Work Experience</h2>
+
+<div class="entry">
+  <div class="row"><h3>Web Developer (Contract), Web Agencies</h3><span class="date">2018 – 2020</span></div>
+  <ul>
+    <li>Built client websites in WordPress with PHP, HTML, CSS and JavaScript, turning designs into responsive pages. Clients included a mortgage brokerage, a financial advisory firm, a tax-document service, an author and a bridal studio.</li>
+    <li>Worked on a WooCommerce child theme for an electric-vehicle directory: a custom vehicle post type, specification fields, search filters and currency conversion.</li>
+    <li>Built a cartoonist's portfolio in Bootstrap and jQuery that loads its work from a documented JSON file.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="row"><p><b>Self-directed study in web development and software engineering</b>, including Pluralsight project labs</p><span class="date">2018 – Present</span></div>
+
+</body>
+</html>

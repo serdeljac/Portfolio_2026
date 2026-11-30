@@ -1,23 +1,29 @@
 <template>
     <section class="about" id="about">
       <div class="reveal">
-        <p class="section-label">// 01 — About</p>
+        <p class="section-label">// 02 — About</p>
         <h2 class="section-title">Who I Am</h2>
         <div class="section-divider"></div>
       </div>
       <div class="about-grid reveal">
         <div class="about-text">
           <p>
-            Hi! I'm <strong>Stjepan Erdeljac</strong>, a self-taught web developer based in Vancouver.
-            I fell in love with coding after building my first static page — seeing something come alive in a browser felt like magic.
+            I'm <strong>Stjepan Erdeljac</strong>, a self-taught full stack developer in Metro Vancouver.
+            From 2018 to 2020 I built WordPress client sites as a contractor for web agencies, then moved to Vue. In 2026 I
+            shipped <strong>FFXIV Radar</strong>, a production app I designed, built and run.
           </p>
           <p>
-            I'm early in my journey but I'm a fast learner who obsesses over
-            <strong>clean markup, readable code,</strong> and user-friendly interfaces.
-            I care about the details — the micro-interactions, the spacing, the little things users notice without knowing why.
+            I learn by building something real and keeping it running. Taskco, my current project, is where I'm going deeper
+            on the backend: schema design, permissions, testing and deployment.
           </p>
           <p>
-            When I'm not coding, I'm probably hiking, taking photos, or deep in a rabbit hole about design history.
+            <strong>On AI tools:</strong> I use Claude Code and say where. On FFXIV Radar I wrote the core app first, then used it
+            to add tables, improve timing and tests, and fix accessibility. On Taskco I make the engineering decisions, and it
+            supplies the code and has written some parts directly. Both repos record the split.
+          </p>
+          <p>
+            I'm looking for a junior or early-career role on a team with real code review. Away from the keyboard I hike,
+            take photos and read about design history.
           </p>
         </div>
 
@@ -26,7 +32,7 @@
             <p class="section-label">// Toolkit</p>
             <p class="toolkit-legend">
               <span class="toolkit-legend-swatch" aria-hidden="true"></span>
-              Core stack — what I use daily
+              Core stack
             </p>
           </div>
 
@@ -35,8 +41,7 @@
               <span class="toolkit-num">{{ String(i + 1).padStart(2, '0') }}</span>
               {{ group.title }}
             </h3>
-            <p v-if="group.asText" class="toolkit-text">{{ group.items.join(' · ') }}</p>
-            <ul v-else class="toolkit-chips">
+            <ul class="toolkit-chips">
               <li
                 v-for="skill in group.items"
                 :key="skill"
@@ -45,13 +50,15 @@
               >{{ skill }}</li>
             </ul>
           </div>
+
+          <p class="toolkit-other"><span>Also familiar with:</span> {{ otherSkills.join(', ') }}</p>
         </div>
       </div>
     </section>
 </template>
 
 <script lang="ts" setup>
-  import { skillGroups, coreSkills } from '../lib/library.ts'
+  import { skillGroups, coreSkills, otherSkills } from '../lib/library.ts'
 </script>
 
 <script lang="ts">
@@ -62,7 +69,7 @@
 
 <style scoped lang="scss">
   .about {
-    background: $bg2;
+    background: $bg;
 
     // Center the heading and grid like the other sections on wide screens.
     > * {
@@ -178,14 +185,16 @@
     list-style: none;
   }
 
-  .toolkit-text {
-    flex: 1 1 280px;
-    min-width: 0;
-    padding-top: 4px;
-    font-size: 0.82rem;
-    line-height: 1.9;
-    font-weight: 300;
+  // Secondary skills: small, but real readable text.
+  .toolkit-other {
+    padding-top: 1.25rem;
+    font-size: 0.75rem;
+    line-height: 1.8;
     color: $subtle;
+
+    span {
+      color: $text;
+    }
   }
 
   .skill-chip {

@@ -6,8 +6,8 @@
     <NavigationComp />
     <main>
       <HeroComp :scroll="scroll" :mouse="mouse" />
-      <AboutComp />
       <ProjectsComp />
+      <AboutComp />
       <ContactComp />
     </main>
     <FooterComp />

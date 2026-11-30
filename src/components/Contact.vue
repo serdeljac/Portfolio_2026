@@ -50,22 +50,10 @@
       <!-- Social Links -->
       <div class="contact-sociallinks reveal">
         <p class="contact-desc">
-          Follow me for daily updates on my progress.
+          More about me
         </p>
 
         <div class="contact-links">
-          <a href="https://x.com/serdeljac" class="contact-item" target="_blank">
-            <div class="contact-item-icon">
-              <svg viewBox="0 0 24 24" fill="var(--accent)" style="stroke: none;">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="contact-item-label">X</div>
-              <div class="contact-item-value">x.com/serdeljac</div>
-            </div>
-          </a>
-
           <a href="https://www.linkedin.com/in/serdeljac/" class="contact-item" target="_blank">
             <div class="contact-item-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
@@ -80,21 +68,26 @@
             </div>
           </a>
 
-          <a href="https://www.facebook.com/Stjepan.Erdeljac" class="contact-item" target="_blank">
+          <a :href="resumeUrl" class="contact-item" target="_blank" rel="noopener">
             <div class="contact-item-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6M8 13h8M8 17h5"/>
               </svg>
             </div>
             <div>
-              <div class="contact-item-label">Facebook</div>
-              <div class="contact-item-value">facebook.com/Stjepan.Erdeljac</div>
+              <div class="contact-item-label">Résumé</div>
+              <div class="contact-item-value">One page, PDF</div>
             </div>
           </a>
         </div>
       </div>
     </section>
 </template>
+
+<script lang="ts" setup>
+    import { resumeUrl } from '../lib/library.ts'
+</script>
 
 <script lang="ts">
     export default {

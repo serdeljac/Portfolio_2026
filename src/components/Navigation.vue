@@ -1,13 +1,18 @@
 <template>
     <nav>
-      <a class="nav-logo" href="/" @click.prevent="scrollToTop"><span>//</span> stjepanerdeljac.com</a>
+      <a class="nav-logo" href="/" aria-label="stjepanerdeljac.com, back to top" @click.prevent="scrollToTop"><span>//</span> <span class="nav-logo-full">stjepanerdeljac.com</span><span class="nav-logo-short" aria-hidden="true">SE</span></a>
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a :href="resumeUrl" target="_blank" rel="noopener">Résumé</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
 </template>
+
+<script lang="ts" setup>
+    import { resumeUrl } from '../lib/library.ts'
+</script>
 
 <script lang="ts">
     export default {
@@ -49,8 +54,23 @@
     color: $text;
     text-decoration: none;
 
-    span {
+    span:first-child {
       color: $accent;
+    }
+  }
+
+  // Phones get a short logo, so the links fit beside it.
+  .nav-logo-short {
+    display: none;
+  }
+
+  @include mobile {
+    .nav-logo-full {
+      display: none;
+    }
+
+    .nav-logo-short {
+      display: inline;
     }
   }
 
@@ -60,7 +80,7 @@
     list-style: none;
 
     @include mobile {
-      display: none;
+      gap: 1rem;
     }
 
     a {
@@ -70,6 +90,11 @@
       color: $muted;
       text-decoration: none;
       transition: color 0.2s;
+
+      @include mobile {
+        font-size: 0.7rem;
+        letter-spacing: 0.02em;
+      }
 
       &:hover {
         color: $accent;

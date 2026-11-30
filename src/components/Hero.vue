@@ -7,19 +7,17 @@
       </div>
 
       <div class="hero-content">
-        <div class="hero-tag">Available for projects
-          <br />
-          Accepting in-house, hybrid, and remote roles.
-        </div>
+        <div class="hero-tag">Open to work · on-site, hybrid or remote</div>
         <h1 class="hero-name">
           <span class="line1">Stjepan</span> <span class="line2">Erdeljac</span>
         </h1>
         <p class="hero-subtitle">
-          Full stack developer in Vancouver, BC, crafting clean interfaces and thoughtful digital experiences.
-          Learning every day — one commit at a time.
+          Full stack developer in Metro Vancouver, BC, working in Vue, React, TypeScript and Node.js.
+          I designed, built and shipped FFXIV Radar, a live web app that tracks timed resources across a game world.
         </p>
         <div class="hero-ctas">
-          <a href="#projects" class="btn-primary">View Projects</a>
+          <a href="#projects" class="btn-primary">See FFXIV Radar</a>
+          <a :href="resumeUrl" class="btn-ghost" target="_blank" rel="noopener">Résumé (PDF)</a>
           <a href="#contact" class="btn-ghost">Get in Touch</a>
         </div>
       </div>
@@ -31,6 +29,10 @@
     </section>
 </template>
 
+
+<script lang="ts" setup>
+    import { resumeUrl } from '../lib/library.ts'
+</script>
 
 <script lang="ts">
     export default {
@@ -199,6 +201,11 @@
     gap: 0.5rem;
     @include uppercase-label(0.65rem, 0.12em);
     color: $muted;
+
+    // On phones the buttons stack and reach down to here.
+    @include mobile {
+      display: none;
+    }
   }
 
   .scroll-line {

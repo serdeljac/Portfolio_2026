@@ -1,5 +1,16 @@
-# Vue 3 + TypeScript + Vite
+# stjepanerdeljac.com
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+My portfolio site: a single page in Vue 3, TypeScript and Sass, built with Vite.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+- **Prerendered at build time.** `scripts/prerender.mjs` renders the app to HTML, so crawlers and link previews get the full page without running JavaScript. The browser then hydrates it.
+- **Content in one place.** Projects and skills live in `src/lib/library.ts`.
+- **Résumé from source.** `resume/resume.html` is the résumé; `npm run resume` prints it to PDF with headless Edge.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` type-checks, builds and prerenders into `dist/`.
