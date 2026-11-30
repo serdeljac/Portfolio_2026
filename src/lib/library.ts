@@ -27,7 +27,7 @@ export const skillGroups: SkillGroup[] = [
 export const coreSkills = ['Vue 3', 'TypeScript', 'JavaScript', 'React', 'Node.js', 'PostgreSQL'];
 
 // Shown as one line of small text under the primary skills.
-export const otherSkills = ['Next.js', 'Redux', 'Axios', 'Cheerio', 'MySQL', 'WooCommerce', 'Stripe', 'PayPal', 'Mailchimp', 'AWS (S3)', 'Railway', 'Cloudflare', 'Google Analytics', 'Photoshop', 'Microsoft Office'];
+export const otherSkills = ['Next.js', 'Redux', 'Axios', 'Cheerio', 'MySQL', 'WooCommerce', 'Webflow', 'Stripe', 'PayPal', 'Mailchimp', 'AWS (S3)', 'Railway', 'Cloudflare', 'Google Analytics', 'Photoshop', 'Microsoft Office'];
 
 export type ProjectLink = { label: string; url: string };
 
@@ -91,10 +91,10 @@ export const otherProjects: Project[] = [
     },
     {
         title: 'Client websites',
-        kicker: 'Contract work · 2018 – 2020',
-        desc: 'As a contract developer for web agencies, I built WordPress sites for their clients and turned designs into responsive pages.',
+        kicker: 'Freelance · since 2018',
+        desc: 'As a freelance web developer I build WordPress sites and turn designs into responsive pages, including client projects for web agencies.',
         points: [
-            'Clients included a mortgage brokerage, a financial advisory firm, a tax-document service, an author and a bridal hair and makeup studio',
+            'Clients have included a mortgage brokerage, a financial advisory firm, a tax-document service, an author and a bridal hair and makeup studio',
             'WooCommerce child theme work for an electric-vehicle directory: custom post type, specification fields, search filters and currency conversion',
             'A cartoonist’s portfolio that loads its work from a JSON file, with a written guide to the format',
         ],
