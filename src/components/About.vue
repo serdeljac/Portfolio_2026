@@ -51,6 +51,7 @@
             </ul>
           </div>
 
+          <p class="toolkit-other"><span>Learning, on Taskco:</span> {{ learningSkills.join(', ') }}</p>
           <p class="toolkit-other"><span>Also familiar with:</span> {{ otherSkills.join(', ') }}</p>
         </div>
       </div>
@@ -58,7 +59,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { skillGroups, coreSkills, otherSkills } from '../lib/library.ts'
+  import { skillGroups, coreSkills, learningSkills, otherSkills } from '../lib/library.ts'
 </script>
 
 <script lang="ts">
@@ -188,6 +189,10 @@
   // Secondary skills: small, but real readable text.
   .toolkit-other {
     padding-top: 1.25rem;
+
+    & + & {
+      padding-top: 0.5rem;
+    }
     font-size: 0.75rem;
     line-height: 1.8;
     color: $subtle;

@@ -7,7 +7,7 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
     {
         title: 'Frontend',
-        items: ['Vue 3', 'TypeScript', 'JavaScript', 'React', 'HTML5', 'CSS3 / Sass', 'Vue Router', 'React Router', 'Leaflet'],
+        items: ['Vue 3', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3 / Sass', 'Vue Router', 'Leaflet'],
     },
     {
         title: 'Backend & data',
@@ -15,7 +15,7 @@ export const skillGroups: SkillGroup[] = [
     },
     {
         title: 'Testing',
-        items: ['Vitest', 'Supertest', 'React Testing Library'],
+        items: ['Vitest', 'Supertest'],
     },
     {
         title: 'Tooling & deploy',
@@ -24,10 +24,13 @@ export const skillGroups: SkillGroup[] = [
 ]
 
 // Highlighted with the accent outline.
-export const coreSkills = ['Vue 3', 'TypeScript', 'JavaScript', 'React', 'Node.js', 'PostgreSQL'];
+export const coreSkills = ['Vue 3', 'TypeScript', 'JavaScript', 'Node.js', 'PostgreSQL'];
+
+// Being learned on Taskco, not yet working skills. Shown as small text.
+export const learningSkills = ['React', 'React Router', 'React Testing Library'];
 
 // Shown as one line of small text under the primary skills.
-export const otherSkills = ['Next.js', 'Redux', 'Axios', 'Cheerio', 'MySQL', 'WooCommerce', 'Webflow', 'Stripe', 'PayPal', 'Mailchimp', 'AWS (S3)', 'Railway', 'Cloudflare', 'Google Analytics', 'Photoshop', 'Microsoft Office'];
+export const otherSkills = ['Axios', 'Cheerio', 'MySQL', 'WooCommerce', 'Webflow', 'Stripe', 'PayPal', 'Mailchimp', 'AWS (S3)', 'Railway', 'Cloudflare', 'Google Analytics', 'Photoshop', 'Microsoft Office'];
 
 export type ProjectLink = { label: string; url: string };
 

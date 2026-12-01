@@ -12,7 +12,7 @@
           <span class="line1">Stjepan</span> <span class="line2">Erdeljac</span>
         </h1>
         <p class="hero-subtitle">
-          Full stack developer in Metro Vancouver, BC, working in Vue, React, TypeScript and Node.js.
+          Full stack developer in Metro Vancouver, BC, working in Vue, TypeScript and Node.js.
           I designed, built and shipped FFXIV Radar, a live web app that tracks timed resources across a game world.
         </p>
         <div class="hero-ctas">
