@@ -7,15 +7,15 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
     {
         title: 'Frontend',
-        items: ['Vue 3', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3 / Sass', 'Vue Router', 'Leaflet'],
+        items: ['Vue 3', 'TypeScript', 'JavaScript', 'React', 'HTML5', 'CSS3 / Sass', 'Vue Router', 'Leaflet'],
     },
     {
         title: 'Backend & data',
-        items: ['Node.js', 'Express', 'PostgreSQL', 'SQL', 'REST APIs', 'Serverless functions', 'Zod', 'WordPress / PHP'],
+        items: ['Node.js', 'Express', 'PostgreSQL', 'SQL', 'REST APIs', 'Zod', 'WordPress / PHP'],
     },
     {
         title: 'Testing',
-        items: ['Vitest', 'Supertest'],
+        items: ['Vitest', 'Supertest', 'React Testing Library'],
     },
     {
         title: 'Tooling & deploy',
@@ -26,11 +26,8 @@ export const skillGroups: SkillGroup[] = [
 // Highlighted with the accent outline.
 export const coreSkills = ['Vue 3', 'TypeScript', 'JavaScript', 'Node.js', 'PostgreSQL'];
 
-// Being learned on Taskco, not yet working skills. Shown as small text.
-export const learningSkills = ['React', 'React Router', 'React Testing Library'];
-
 // Shown as one line of small text under the primary skills.
-export const otherSkills = ['Axios', 'Cheerio', 'MySQL', 'WooCommerce', 'Webflow', 'Stripe', 'PayPal', 'Mailchimp', 'AWS (S3)', 'Railway', 'Cloudflare', 'Google Analytics', 'Photoshop', 'Microsoft Office'];
+export const otherSkills = ['React Router', 'Axios', 'Cheerio', 'MySQL', 'WooCommerce', 'Webflow', 'PayPal', 'Mailchimp', 'AWS (S3)', 'Railway', 'Cloudflare', 'Google Analytics', 'Photoshop', 'Microsoft Office'];
 
 export type ProjectLink = { label: string; url: string };
 
@@ -61,8 +58,8 @@ export const featuredProject: FeaturedProject = {
     points: [
         'Modelled the in-game clock (one day lasts 70 real minutes) to drive live countdowns, replacing a lookup players did by hand.',
         'Built a Leaflet map for every zone, with switchable layers for gathering, fishing, hunts and points of interest.',
-        'Wrote a Vercel serverless function that reads character data with Cheerio and caches it, so an outage upstream doesn’t take the page down.',
-        'Wrote the core app from March to June 2026 (three commits note clean-up by Claude). From July I used Claude Code for the event, hunt and weather tables, weather-aware timing, tests, and an accessibility audit that closed 33 of 36 findings.',
+        'Built searchable, filterable tables that work from phone to desktop, deployed on Vercel to a custom domain.',
+        'Wrote the core app from March to June 2026. From July I used Claude Code to add a character lookup that reads and caches data from an external site, the event, hunt and weather tables, weather-aware timing, tests, and an accessibility audit that closed 33 of 36 findings.',
     ],
     tags: ['Vue 3', 'TypeScript', 'Vite', 'Leaflet', 'Node.js', 'Cheerio', 'Sass', 'Vitest', 'Vercel'],
     links: [
@@ -79,7 +76,7 @@ export const otherProjects: Project[] = [
     {
         title: 'Taskco',
         kicker: 'In progress · deployment next',
-        desc: 'A multi-user task manager with shared projects, roles and personal routines. I built it to learn backend engineering: I made the engineering decisions and logged the reasoning. Claude Code supplied the code. I typed, tested and committed it, except for most of the HTTP layer, the login code and parts of the front end, which it wrote directly.',
+        desc: 'A multi-user task manager with shared projects, roles and personal routines. I made the engineering decisions and recorded the reasoning in a public design log. The code was written with Claude Code.',
         points: [
             'PostgreSQL schema in 23 migrations, with the rules enforced by the database itself',
             'Express 5 REST API with 40+ endpoints, Zod validation and role-based access',

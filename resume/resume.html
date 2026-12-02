@@ -35,20 +35,20 @@
 
 <header>
   <h1>Stjepan Erdeljac</h1>
-  <p class="headline">Full Stack Developer | Vue, TypeScript, Node.js</p>
+  <p class="headline">Full Stack Developer | Vue, TypeScript</p>
   <p class="contact">Port Coquitlam, BC (Metro Vancouver){{PHONE}} | <a href="mailto:hi@stjepanerdeljac.com">hi@stjepanerdeljac.com</a></p>
   <p class="contact"><a href="https://stjepanerdeljac.com">stjepanerdeljac.com</a> | <a href="https://github.com/serdeljac">github.com/serdeljac</a> | <a href="https://www.linkedin.com/in/serdeljac/">linkedin.com/in/serdeljac</a></p>
 </header>
 
 <h2>Summary</h2>
-<p>Full stack developer who designed, built and shipped FFXIV Radar, a live Vue 3 and TypeScript web app. Freelance web developer since 2018, building WordPress client sites from designs, including for web agencies. BCIT web certificate and technical diploma. Now learning React, Express and PostgreSQL through Taskco. Looking for a junior or early-career role.</p>
+<p>Full stack developer who designed, built and shipped FFXIV Radar, a live Vue 3 and TypeScript web app with interactive maps and 135 live timers. Freelance web developer since 2018, building WordPress client sites from designs, including for web agencies. Currently building Taskco, a multi-user task manager with React, Express and PostgreSQL. BCIT web certificate and technical diploma.</p>
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>Front end:</b> Vue 3 (Composition API), TypeScript, JavaScript, HTML5, CSS3, Sass, Vue Router, Leaflet</p>
-  <p><b>Back end and data:</b> Node.js, Express, PostgreSQL, SQL, REST APIs, serverless functions, Zod, WordPress, PHP</p>
-  <p><b>Testing and tools:</b> Vitest, Supertest, Git, GitHub, Vite, Vercel, Docker, Claude Code, Figma</p>
-  <p class="also"><b>Also familiar with:</b> Axios, Cheerio, MySQL, WooCommerce, Webflow, Stripe, PayPal, Mailchimp, AWS (S3), Railway, Cloudflare, Google Analytics, Photoshop, Microsoft Office</p>
+  <p><b>Front end:</b> Vue 3 (Composition API), TypeScript, JavaScript, React, HTML5, CSS3, Sass, Vue Router, Leaflet</p>
+  <p><b>Back end and data:</b> Node.js, Express, PostgreSQL, SQL, REST APIs, Zod, WordPress, PHP</p>
+  <p><b>Testing and tools:</b> Vitest, Supertest, React Testing Library, Git, GitHub, Vite, Vercel, Docker, Claude Code, Figma</p>
+  <p class="also"><b>Also familiar with:</b> React Router, Axios, Cheerio, MySQL, WooCommerce, Webflow, PayPal, Mailchimp, AWS (S3), Railway, Cloudflare, Google Analytics, Photoshop, Microsoft Office</p>
 </div>
 
 <h2>Projects</h2>
@@ -60,16 +60,16 @@
     <li>Designed, built and deployed a 12-route web app that shows Final Fantasy XIV players where and when resources, hunts, events and landmarks are available, from a dataset of about 7,000 game records.</li>
     <li>Modelled the game's clock (one day lasts 70 real minutes) to drive live countdowns for 135 timers.</li>
     <li>Built an interactive Leaflet map for each zone with switchable layers, plus searchable, responsive tables.</li>
-    <li>Wrote a Node.js serverless function on Vercel that reads character data from an external site with Cheerio, and cached the result so an upstream outage does not break the page. Every push deploys to a custom domain.</li>
-    <li>Wrote the core app from March to June (130 commits, three noting clean-up by Claude). From July, used Claude Code for event, hunt and weather tables, weather-aware timing, 66 tests and an accessibility pass (33 of 36 issues fixed).</li>
+    <li>Deployed on Vercel to a custom domain, with every push to the main branch going live.</li>
+    <li>Wrote the core app from March to June (130 commits). From July, used Claude Code to add a character lookup that reads and caches data from an external site, event, hunt and weather tables, weather-aware timing, 66 tests and an accessibility pass (33 of 36 issues fixed).</li>
   </ul>
 </div>
 
 <div class="entry">
-  <div class="row"><h3>Taskco, Developer (learning project, built with Claude Code)</h3><span class="date">September 2026 – Present</span></div>
-  <p class="meta">Code: <a href="https://github.com/serdeljac/Taskco">github.com/serdeljac/Taskco</a> | React, TypeScript, Express 5, PostgreSQL, Vitest, Docker (in progress, not deployed)</p>
+  <div class="row"><h3>Taskco, Developer</h3><span class="date">September 2026 – Present</span></div>
+  <p class="meta">Code: <a href="https://github.com/serdeljac/Taskco">github.com/serdeljac/Taskco</a> | React, TypeScript, Express 5, PostgreSQL, Vitest, Docker (in progress)</p>
   <ul>
-    <li>Made the engineering decisions for a multi-user task manager (data model, roles and permissions, deletion rules, session handling) and recorded the reasoning in a public design log. Claude Code supplied the code. I typed, tested and committed it, except for most of the HTTP layer, the login code and parts of the front end, which it wrote directly.</li>
+    <li>Made the engineering decisions for a multi-user task manager (data model, roles and permissions, deletion rules, session handling) and recorded the reasoning in a public design log. The code was written with Claude Code.</li>
     <li>Result: a 23-migration PostgreSQL schema that enforces the rules in the database, a REST API with 40+ endpoints and role-based access, a React interface with keyboard-accessible drag to reorder, and 600+ automated tests.</li>
   </ul>
 </div>

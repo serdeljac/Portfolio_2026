@@ -13,17 +13,17 @@
             shipped <strong>FFXIV Radar</strong>, a production app I designed, built and run.
           </p>
           <p>
-            I learn by building something real and keeping it running. Taskco, my current project, is where I'm going deeper
-            on the backend: schema design, permissions, testing and deployment.
+            I like building something real and keeping it running. My current project, Taskco, is a multi-user task manager
+            with a PostgreSQL schema, a REST API with role-based access, and a React front end.
           </p>
           <p>
             <strong>On AI tools:</strong> I use Claude Code and say where. On FFXIV Radar I wrote the core app first, then used it
-            to add tables, improve timing and tests, and fix accessibility. On Taskco I make the engineering decisions, and it
-            supplies the code and has written some parts directly. Both repos record the split.
+            to add features, tests and an accessibility pass. On Taskco I make the engineering decisions and the code is written
+            with Claude Code. Both repos record the split.
           </p>
           <p>
-            I'm looking for a junior or early-career role on a team with real code review. Away from the keyboard I hike,
-            take photos and read about design history.
+            I'm open to developer roles, on-site, hybrid or remote. Away from the keyboard I hike, take photos and read about
+            design history.
           </p>
         </div>
 
@@ -51,7 +51,6 @@
             </ul>
           </div>
 
-          <p class="toolkit-other"><span>Learning, on Taskco:</span> {{ learningSkills.join(', ') }}</p>
           <p class="toolkit-other"><span>Also familiar with:</span> {{ otherSkills.join(', ') }}</p>
         </div>
       </div>
@@ -59,7 +58,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { skillGroups, coreSkills, learningSkills, otherSkills } from '../lib/library.ts'
+  import { skillGroups, coreSkills, otherSkills } from '../lib/library.ts'
 </script>
 
 <script lang="ts">
