@@ -91,8 +91,8 @@ export const otherProjects: Project[] = [
     },
     {
         title: 'Client websites',
-        kicker: 'Freelance · since 2018',
-        desc: 'As a freelance web developer I build WordPress sites and turn designs into responsive pages, including client projects for web agencies.',
+        kicker: 'Freelance · 2018 – 2022',
+        desc: 'As a freelance web developer I built WordPress sites and turned designs into responsive pages, including client projects for web agencies.',
         points: [
             'Clients have included a mortgage brokerage, a financial advisory firm, a tax-document service, an author and a bridal hair and makeup studio',
             'WooCommerce child theme work for an electric-vehicle directory: custom post type, specification fields, search filters and currency conversion',

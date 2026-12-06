@@ -8,8 +8,8 @@
       <div class="about-grid reveal">
         <div class="about-text">
           <p>
-            I'm <strong>Stjepan Erdeljac</strong>, a full stack developer in Metro Vancouver. I have freelanced since
-            2018, building WordPress client sites, some for web agencies, and earned a web certificate at BCIT in 2019. In 2026 I
+            I'm <strong>Stjepan Erdeljac</strong>, a full stack developer in Metro Vancouver. I freelanced from
+            2018 to 2022, building WordPress client sites, some for web agencies, and earned a web certificate at BCIT in 2019. In 2026 I
             shipped <strong>FFXIV Radar</strong>, a production app I designed, built and run.
           </p>
           <p>
